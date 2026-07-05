@@ -2,8 +2,10 @@
   box-sizing: border-box;
 }
 
+html,
 body {
   margin: 0;
+  min-height: 100%;
   font-family: Arial, Helvetica, sans-serif;
 }
 
@@ -16,61 +18,77 @@ body {
 
 .rays {
   position: absolute;
-  top: -260px;
-  left: -80px;
-  width: 850px;
-  height: 850px;
+  top: -290px;
+  left: -110px;
+  width: 900px;
+  height: 900px;
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 0deg,
-    rgba(214, 239, 248, 0.55) 0deg,
-    rgba(214, 239, 248, 0.55) 3deg,
+    rgba(218, 242, 250, 0.7) 0deg,
+    rgba(218, 242, 250, 0.7) 3deg,
     transparent 3deg,
     transparent 8deg
   );
-  opacity: 0.65;
+  opacity: 0.7;
 }
 
-.home-box {
+.home-content {
   position: relative;
   z-index: 2;
   min-height: 100vh;
+  padding-top: 62px;
   display: flex;
   align-items: center;
   flex-direction: column;
-  padding-top: 70px;
 }
 
-.home-logo {
-  width: 250px;
+.brand {
+  text-align: center;
+}
+
+.brand img {
+  width: 245px;
   max-width: 70vw;
-  margin-bottom: 24px;
+  margin-bottom: 26px;
 }
 
-.main-button {
+.text-logo {
+  display: none;
+  margin-bottom: 26px;
+  font-size: 34px;
+  font-weight: 900;
+  color: #ef1d2f;
+  letter-spacing: -1px;
+}
+
+.text-logo span {
+  color: #333;
+}
+
+.red-btn {
   min-width: 245px;
-  padding: 13px 28px;
+  padding: 15px 32px;
   border-radius: 999px;
-  background: linear-gradient(#1988ff, #0058c9);
+  background: linear-gradient(#ff3c34 0%, #cf0707 100%);
   color: #fff;
   text-decoration: none;
   text-align: center;
-  font-size: 16px;
-  line-height: 1.1;
-  font-weight: 700;
-  box-shadow: 0 8px 14px rgba(0, 54, 150, 0.35);
+  font-size: 15px;
+  font-weight: 800;
+  box-shadow: 0 8px 14px rgba(120, 0, 0, 0.35);
 }
 
-.login-page {
+.form-page {
   min-height: 100vh;
-  background: #c7cacc;
+  background: #c9cccf;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 30px 14px;
+  padding: 35px 14px;
 }
 
-.eid-card {
+.id-card {
   width: 720px;
   max-width: 94vw;
   min-height: 370px;
@@ -79,52 +97,62 @@ body {
   background: white;
   display: grid;
   grid-template-columns: 58% 42%;
-  box-shadow: 0 24px 45px rgba(0,0,0,0.22);
+  box-shadow: 0 25px 45px rgba(0, 0, 0, 0.22);
 }
 
-.card-left {
-  padding: 46px 36px 28px 46px;
+.left-side {
+  position: relative;
+  padding: 45px 35px 28px 46px;
   background:
-    radial-gradient(circle at 14% 50%, rgba(0,0,0,0.05) 0 2px, transparent 2px 7px),
-    linear-gradient(90deg, #ffffff, #f7f7f7);
+    radial-gradient(circle at 14% 50%, rgba(0,0,0,0.045) 0 2px, transparent 2px 7px),
+    linear-gradient(90deg, #fff, #f6f6f6);
 }
 
-.card-left h1 {
+.left-side h1 {
   margin: 0 0 26px;
   color: #0d2440;
   font-size: 17px;
-  line-height: 1.1;
-  font-weight: 800;
+  line-height: 1.08;
+  font-weight: 900;
 }
 
 input {
   display: block;
-  width: 275px;
+  width: 276px;
   max-width: 100%;
   height: 38px;
   margin-bottom: 12px;
   padding: 0 14px;
   border: 1px solid #cfcfcf;
   background: #fafafa;
+  color: #111;
   font-size: 14px;
   outline: none;
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.08);
 }
 
-.login-button {
-  width: 120px;
+.green-btn {
+  width: 135px;
   height: 42px;
   margin-top: 4px;
   border: none;
-  background: #1688ff;
-  color: white;
-  font-weight: 800;
+  background: #18c997;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 900;
   cursor: pointer;
+}
+
+.small-link {
+  margin-top: 10px;
+  color: #999;
+  font-size: 12px;
 }
 
 .barcode {
   width: 145px;
   height: 34px;
-  margin-top: 26px;
+  margin-top: 25px;
   background: repeating-linear-gradient(
     90deg,
     #111 0 2px,
@@ -136,28 +164,28 @@ input {
 
 #status {
   min-height: 20px;
-  margin-top: 14px;
+  margin: 14px 0 0;
   color: #0d2440;
   font-size: 14px;
-  font-weight: 700;
-}
-
-.card-right {
-  position: relative;
-  background: linear-gradient(135deg, #1688ff 0%, #003d9b 100%);
-  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-.eid-title {
-  position: absolute;
-  top: 42px;
-  right: 75px;
-  color: white;
-  font-size: 42px;
   font-weight: 800;
 }
 
-.photo {
+.right-side {
+  position: relative;
+  background: linear-gradient(135deg, #ef1d2f 0%, #9f0000 100%);
+  clip-path: polygon(26% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.eid {
+  position: absolute;
+  top: 42px;
+  right: 76px;
+  color: white;
+  font-size: 42px;
+  font-weight: 900;
+}
+
+.photo-box {
   position: absolute;
   top: 125px;
   right: 125px;
@@ -173,31 +201,35 @@ input {
 .register {
   position: absolute;
   bottom: 50px;
-  right: 95px;
-  color: #8fd0ff;
+  right: 100px;
+  color: #19d6a0;
   font-size: 15px;
 }
 
 @media (max-width: 700px) {
-  .home-box {
-    padding-top: 115px;
+  .home-content {
+    padding-top: 120px;
   }
 
-  .eid-card {
+  .brand img {
+    width: 230px;
+  }
+
+  .id-card {
     width: 360px;
     grid-template-columns: 1fr;
   }
 
-  .card-right {
+  .right-side {
     display: none;
   }
 
-  .card-left {
+  .left-side {
     padding: 32px 24px;
   }
 
   input,
-  .login-button {
+  .green-btn {
     width: 100%;
   }
 }

@@ -1,14 +1,14 @@
-const form = document.getElementById("form");
+const form = document.getElementById("requestForm");
 const statusText = document.getElementById("status");
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
 
-  const email = document.getElementById("email").value.trim();
+  const age = document.getElementById("age").value.trim();
   const fio = document.getElementById("fio").value.trim();
 
-  if (!email || !fio) {
-    statusText.textContent = "Заполните Email и ФИО";
+  if (!age || !fio) {
+    statusText.textContent = "Заполните возраст и ФИО";
     return;
   }
 
@@ -20,11 +20,11 @@ form.addEventListener("submit", async (event) => {
       headers: {
         "Content-Type": "application/json"
       },
-      body: JSON.stringify({ email, fio })
+      body: JSON.stringify({ age, fio })
     });
 
     if (response.ok) {
-      statusText.textContent = "✅ Данные отправлены";
+      statusText.textContent = "✅ Заявка отправлена";
       form.reset();
     } else {
       statusText.textContent = "❌ Ошибка отправки";

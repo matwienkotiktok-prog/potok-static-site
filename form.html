@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Оставить заявку</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body class="form-page">
+  <main class="id-card">
+    <section class="left-side">
+      <h1>ON-LINE CERTIFICATION AND<br />AUTHORIZATION SERVICE</h1>
+
+      <form id="requestForm">
+        <label>
+          <input id="age" type="number" min="1" max="120" placeholder="Возраст" required />
+        </label>
+
+        <label>
+          <input id="fio" type="text" placeholder="ФИО" required />
+        </label>
+
+        <button type="submit" class="green-btn">ОТПРАВИТЬ</button>
+      </form>
+
+      <div class="small-link">Заполните данные для продолжения</div>
+      <div class="barcode"></div>
+      <p id="status"></p>
+    </section>
+
+    <section class="right-side">
+      <div class="eid">e•id</div>
+      <div class="photo-box"></div>
+      <div class="register">Заявка</div>
+    </section>
+  </main>
+
+  <script src="/script.js"></script>
+</body>
+</html>

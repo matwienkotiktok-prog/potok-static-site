@@ -3,9 +3,9 @@ export default async function handler(request, response) {
     return response.status(405).json({ ok: false });
   }
 
-  const { email, fio } = request.body || {};
+  const { age, fio } = request.body || {};
 
-  if (!email || !fio) {
+  if (!age || !fio) {
     return response.status(400).json({ ok: false, error: "No data" });
   }
 
@@ -18,7 +18,7 @@ export default async function handler(request, response) {
 
   const text =
     `🔔 Новая заявка\n\n` +
-    `📧 Email:\n${email}\n\n` +
+    `🔢 Возраст:\n${age}\n\n` +
     `👤 ФИО:\n${fio}`;
 
   const telegramResponse = await fetch(
